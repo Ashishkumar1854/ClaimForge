@@ -1,0 +1,51 @@
+[
+  {
+    "id": "nvidia_fy2024_revenue_verified",
+    "title": "NVIDIA fiscal 2024 revenue claim",
+    "document_text": "NVIDIA reported revenue of $60.9 billion for fiscal year 2024.",
+    "claim_types": ["numerical", "date-sensitive", "business"],
+    "notes": "A straightforward numeric claim with an official company filing available."
+  },
+  {
+    "id": "apple_fy2023_revenue_contradicted",
+    "title": "Apple fiscal 2023 revenue claim",
+    "document_text": "Apple reported revenue of $394.3 billion for fiscal year 2023.",
+    "claim_types": ["numerical", "date-sensitive", "business"],
+    "notes": "This deliberately uses Apple FY2022 revenue as if it were FY2023."
+  },
+  {
+    "id": "twitter_140_characters_outdated",
+    "title": "Twitter character limit claim",
+    "document_text": "Twitter still limits every post to 140 characters.",
+    "claim_types": ["date-sensitive", "product-policy"],
+    "notes": "A historically true claim that is now outdated."
+  },
+  {
+    "id": "openai_gpt4_and_gpt4o_partial",
+    "title": "OpenAI model release compound claim",
+    "document_text": "OpenAI released GPT-4 in March 2024 and GPT-4o in 2024.",
+    "claim_types": ["date-sensitive", "compound"],
+    "notes": "One clause is false and one clause is true, so the right verdict is partial support."
+  },
+  {
+    "id": "microsoft_365_copilot_verified",
+    "title": "Microsoft 365 Copilot launch claim",
+    "document_text": "Microsoft announced Microsoft 365 Copilot on March 16, 2023.",
+    "claim_types": ["date-sensitive", "business"],
+    "notes": "A date-sensitive launch claim with a primary-source press release."
+  },
+  {
+    "id": "ai_search_80pct_unverifiable",
+    "title": "Future AI search share forecast",
+    "document_text": "By 2027, the platform will control 80% of AI search traffic worldwide.",
+    "claim_types": ["numerical", "forecast", "future"],
+    "notes": "A future forecast with no authoritative evidence available at evaluation time."
+  },
+  {
+    "id": "best_in_class_enterprise_ai_ambiguous",
+    "title": "Subjective enterprise AI claim",
+    "document_text": "Our platform delivers a best-in-class enterprise AI experience.",
+    "claim_types": ["ambiguous", "marketing"],
+    "notes": "Subjective marketing language with no objective benchmark."
+  }
+]

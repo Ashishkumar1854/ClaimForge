@@ -1,11 +1,11 @@
 import { Check, Loader2 } from 'lucide-react';
 
 export const PROCESSING_STEPS = [
-  { id: 1, label: 'Parsing PDF text',          apiStatus: 'parsing'     },
-  { id: 2, label: 'Extracting factual claims', apiStatus: 'extracting'  },
-  { id: 3, label: 'Searching live web sources',apiStatus: 'searching'   },
-  { id: 4, label: 'Verifying claims with AI',  apiStatus: 'verifying'   },
-  { id: 5, label: 'Building report',           apiStatus: 'building'    },
+  { id: 1, label: 'Parsing PDF text structure', apiStatus: 'parsing' },
+  { id: 2, label: 'Extracting & decomposing factual claims', apiStatus: 'extracting' },
+  { id: 3, label: 'Executing evidence research & counter-search', apiStatus: 'searching' },
+  { id: 4, label: 'Ranking sources, auditing numbers & dates', apiStatus: 'verifying' },
+  { id: 5, label: 'Resolving contradictions & synthesizing final judge report', apiStatus: 'building' },
 ];
 
 export default function ProcessingSteps({ currentStep, searchProgress }) {
@@ -41,9 +41,9 @@ export default function ProcessingSteps({ currentStep, searchProgress }) {
               <p className={`text-sm font-medium ${isPending ? 'text-[#9A9A9A]' : 'text-[#1A1A1A] dark:text-[#F0F0F0]'}`}>
                 {step.label}
               </p>
-              {isActive && step.apiStatus === 'searching' && searchProgress && (
+              {isActive && step.apiStatus === 'searching' && searchProgress && searchProgress.total > 0 && (
                 <p className="text-xs text-[#6B6B6B] dark:text-[#9A9A9A] mt-0.5">
-                  ({searchProgress.done} of {searchProgress.total})
+                  ({searchProgress.done} of {searchProgress.total} claims researched)
                 </p>
               )}
             </div>

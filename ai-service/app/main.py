@@ -6,8 +6,8 @@ import os
 
 app = FastAPI()
 
-api_key = os.environ.get("GEMINI_API_KEY")
-print(f"GEMINI_API_KEY present: {api_key is not None}")
+api_key = os.environ.get("OPENAI_API_KEY") or os.environ.get("OPENAI_API_KEY_1")
+print(f"OPENAI_API_KEY present: {api_key is not None}")
 
 app.add_middleware(
     CORSMiddleware,

@@ -16,6 +16,7 @@ export function useReportStatus(reportId) {
         if (data.currentStep) setCurrentStep(data.currentStep);
         if (data.status) setStatus(data.status);
         if (data.progress) setSearchProgress(data.progress);
+        if (data.status === 'error' && data.error) setError(data.error);
       } catch (err) {
         console.error('Error polling status:', err);
         setError(err);

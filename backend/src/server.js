@@ -1,16 +1,16 @@
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
-const mongoose = require('mongoose');
 const path = require('path');
 const fs = require('fs');
+const { initializePersistence, getPersistenceState } = require('./services/reportStore');
 
 dotenv.config();
 
 const app = express();
 
 app.use(cors({
-  origin: ['https://satyascan-beta.vercel.app', 'http://localhost:5173']
+  origin: ['https://claimforge-beta.vercel.app', 'http://localhost:5173']
 }));
 app.use(express.json());
 
@@ -25,13 +25,17 @@ app.use('/api', routes);
 const PORT = process.env.PORT || 3001;
 const MONGODB_URI = process.env.MONGODB_URI;
 
-mongoose.connect(MONGODB_URI)
-  .then(() => {
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+  console.log('Persistence state:', getPersistenceState());
+});
+
+(async () => {
+  const persistence = await initializePersistence(MONGODB_URI);
+  if (persistence.available) {
     console.log('MongoDB connected');
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
-    });
-  })
-  .catch(err => {
-    console.error('MongoDB connection error:', err);
-  });
+  } else {
+    console.warn(`MongoDB unavailable, running in ${persistence.mode} mode: ${persistence.message}`);
+  }
+  console.log('Persistence state:', getPersistenceState());
+})();

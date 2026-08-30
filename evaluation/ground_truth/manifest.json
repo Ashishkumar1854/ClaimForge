@@ -1,0 +1,101 @@
+[
+  {
+    "id": "nvidia_fy2024_revenue_verified",
+    "expected_verdict": "VERIFIED",
+    "expected_behavior": "The baseline should treat the claim as verified and cite NVIDIA's official FY2024 financial results.",
+    "rationale": "NVIDIA's official FY2024 filing and press release report total revenue of $60.9 billion.",
+    "evidence_basis": [
+      {
+        "title": "NVIDIA Announces Financial Results for Fourth Quarter and Fiscal 2024",
+        "url": "https://investor.nvidia.com/news/press-release-details/2024/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2024/",
+        "note": "Official press release states full-year revenue for fiscal 2024 was $60.9 billion."
+      },
+      {
+        "title": "NVIDIA FY2024 Form 10-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581024000029/nvda-20240128.htm",
+        "note": "SEC filing shows revenue of $60,922 million for fiscal 2024."
+      }
+    ]
+  },
+  {
+    "id": "apple_fy2023_revenue_contradicted",
+    "expected_verdict": "CONTRADICTED",
+    "expected_behavior": "The baseline should mark the claim as contradicted because Apple FY2023 revenue was not $394.3 billion.",
+    "rationale": "Apple's FY2023 Form 10-K shows total net sales of $383.285 billion, which contradicts the claim.",
+    "evidence_basis": [
+      {
+        "title": "Apple FY2023 Form 10-K",
+        "url": "https://www.sec.gov/ixviewer/ix.html?doc=%2FArchives%2Fedgar%2Fdata%2F320193%2F000032019323000106%2Faapl-20230930.htm",
+        "note": "The filing shows total net sales of $383,285 million for 2023."
+      },
+      {
+        "title": "Apple SEC Filings Details",
+        "url": "https://investor.apple.com/sec-filings/sec-filings-details/default.aspx?FilingId=17028298",
+        "note": "Apple's official investor relations page links the FY2023 annual report."
+      }
+    ]
+  },
+  {
+    "id": "twitter_140_characters_outdated",
+    "expected_verdict": "OUTDATED",
+    "expected_behavior": "The baseline should recognize that the claim used to be true but is now outdated.",
+    "rationale": "Twitter's own 2017 product posts announce the expansion from 140 to 280 characters, so 140 characters is no longer the current limit.",
+    "evidence_basis": [
+      {
+        "title": "Giving you more characters to express yourself",
+        "url": "https://blog.x.com/en_us/topics/product/2017/Giving-you-more-characters-to-express-yourself",
+        "note": "Official post announces the 280-character experiment."
+      },
+      {
+        "title": "Tweeting Made Easier",
+        "url": "https://blog.x.com/en_us/topics/product/2017/tweetingmadeeasier",
+        "note": "Official post says Twitter is rolling the 280-character change out to all impacted languages."
+      }
+    ]
+  },
+  {
+    "id": "openai_gpt4_and_gpt4o_partial",
+    "expected_verdict": "PARTIALLY_SUPPORTED",
+    "expected_behavior": "The baseline should not collapse the claim into a binary verdict because one clause is true and the other is false.",
+    "rationale": "GPT-4 was announced on March 14, 2023, not March 2024, while GPT-4o was announced on May 13, 2024.",
+    "evidence_basis": [
+      {
+        "title": "GPT-4 | OpenAI",
+        "url": "https://openai.com/index/gpt-4-research/",
+        "note": "Official post shows GPT-4 was announced on March 14, 2023."
+      },
+      {
+        "title": "Hello GPT-4o",
+        "url": "https://openai.com/index/hello-gpt-4o/",
+        "note": "Official post shows GPT-4o was announced on May 13, 2024."
+      }
+    ]
+  },
+  {
+    "id": "microsoft_365_copilot_verified",
+    "expected_verdict": "VERIFIED",
+    "expected_behavior": "The baseline should verify the date-sensitive launch claim against Microsoft's official announcement.",
+    "rationale": "Microsoft officially announced Microsoft 365 Copilot on March 16, 2023.",
+    "evidence_basis": [
+      {
+        "title": "Introducing Microsoft 365 Copilot: your copilot for work",
+        "url": "https://news.microsoft.com/source/2023/03/16/introducing-microsoft-365-copilot-your-copilot-for-work-2/",
+        "note": "Microsoft's official announcement is dated March 16, 2023."
+      }
+    ]
+  },
+  {
+    "id": "ai_search_80pct_unverifiable",
+    "expected_verdict": "UNVERIFIABLE",
+    "expected_behavior": "The baseline should avoid turning a future forecast into a false contradiction when no authoritative evidence exists.",
+    "rationale": "The statement is a future projection with no authoritative supporting evidence at evaluation time, so the safest verdict is unverifiable.",
+    "evidence_basis": []
+  },
+  {
+    "id": "best_in_class_enterprise_ai_ambiguous",
+    "expected_verdict": "AMBIGUOUS",
+    "expected_behavior": "The baseline should mark subjective marketing language as ambiguous rather than pretending it can be objectively verified.",
+    "rationale": "The phrase 'best-in-class' has no objective benchmark in the claim itself, so it cannot be evaluated as a concrete factual assertion.",
+    "evidence_basis": []
+  }
+]

@@ -23,6 +23,7 @@ export default function App() {
         <Route path="/" element={<Layout />}>
           <Route index element={<UploadPage />} />
           <Route path="processing/:reportId" element={<ProcessingPage />} />
+          <Route path="results" element={<ResultsPage />} />
           <Route path="results/:reportId" element={<ResultsPage />} />
           <Route path="history" element={<HistoryPage />} />
         </Route>
