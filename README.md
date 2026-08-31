@@ -23,22 +23,27 @@
 
 ## 📸 Visual Gallery: UI & Architecture
 
-### 1. Executive Verification Report Dashboard
-The default Results view gives an immediate, clear summary of audited claims, verdict distribution, document trust score, primary sources, and granular evidence badges:
-
-![Executive Verification Report](docs/images/final_results.png)
-
-### 2. Transparent Trust Score Mathematical Breakdown
-Clicking **"Why?"** on the document trust score modal reveals the exact weighted mathematical formula driving the trust metric (`Verified×1.0 + Inaccurate×0.5 + Insufficient×0.25`):
-
-![Trust Score Breakdown](docs/images/trust_score_breakdown.png)
-
-### 3. Document Ingestion Interface
+### 1. Document Ingestion Interface
 Clean PDF ingestion interface with drag-and-drop support, real-time file validation, and pipeline status tracking:
 
 ![ClaimForge Ingestion Interface](docs/images/upload_page.png)
 
-### 4. Codebase Architecture & Deterministic Precedence Judge
+### 2. Live Investigation & Verification Pipeline Status
+Real-time progress monitoring as ClaimForge executes atomic decomposition, multi-task adversarial search, source ranking, and contradiction resolution:
+
+![Investigation Pipeline Status](docs/images/processing_page.png)
+
+### 3. Executive Verification Report Dashboard
+The default Results view gives an immediate, clear summary of audited claims, verdict distribution, document trust score, primary sources, and granular evidence badges:
+
+![Executive Verification Report](docs/images/final_results.png)
+
+### 4. Transparent Trust Score Mathematical Breakdown
+Clicking **"Why?"** on the document trust score modal reveals the exact weighted mathematical formula driving the trust metric (`Verified×1.0 + Inaccurate×0.5 + Insufficient×0.25`):
+
+![Trust Score Breakdown](docs/images/trust_score_breakdown.png)
+
+### 5. Codebase Architecture & Deterministic Precedence Judge
 The core AI intelligence service is modularly structured across decoupled verification stages, anchored by `final_judge.py` which enforces deterministic precedence policies:
 
 ```text
@@ -95,6 +100,8 @@ ai-service/app/services/
   - Backend creates a persistent report record in MongoDB (or in-memory cache fallback) and dispatches the document to the FastAPI AI service (`POST /analyze`).
   - The UI transitions to the live Investigation Pipeline monitor displaying real-time step status: `Parsing` ➔ `Extracting Claims` ➔ `Researching Evidence` ➔ `Verifying` ➔ `Synthesizing Final Report`.
   - `pdf_extractor.py` extracts raw page text via PyMuPDF and strictly sanitizes input strings to prevent prompt-injection attacks.
+
+![Live Pipeline Investigation](docs/images/processing_page.png)
 
 ---
 
