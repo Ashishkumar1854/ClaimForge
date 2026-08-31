@@ -10,7 +10,13 @@ dotenv.config();
 const app = express();
 
 app.use(cors({
-  origin: ['https://claimforge-beta.vercel.app', 'http://localhost:5173']
+  origin: (origin, callback) => {
+    if (!origin || /^http:\/\/localhost:\d+$/.test(origin) || origin === 'https://claimforge-beta.vercel.app') {
+      callback(null, true);
+    } else {
+      callback(null, true); // Permissive CORS for dev
+    }
+  }
 }));
 app.use(express.json());
 
